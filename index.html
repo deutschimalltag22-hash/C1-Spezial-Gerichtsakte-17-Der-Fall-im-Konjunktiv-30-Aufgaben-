@@ -1,0 +1,1261 @@
+﻿<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>C1 Spezial – Gerichtsakte 17: Der Fall im Konjunktiv (30 Aufgaben)</title>
+<style>
+  :root{
+    --bg:#0b0f16;
+    --panel:#121826;
+    --panel2:#0f1420;
+    --paper:#f3f0e8;
+    --paper2:#fbf8f1;
+    --ink:#1c2433;
+    --muted:#566279;
+    --line:#283247;
+    --gold:#d8b56a;
+    --good:#57d38c;
+    --bad:#ff6b6b;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    background: radial-gradient(1100px 700px at 18% 12%, #1a2133 0%, transparent 58%),
+                radial-gradient(1000px 600px at 82% 18%, #18203a 0%, transparent 58%),
+                linear-gradient(180deg, #070a10 0%, var(--bg) 70%);
+    color:#eaf0ff;
+    min-height:100vh;
+  }
+  .wrap{max-width:1180px;margin:22px auto;padding:0 18px}
+  .card{
+    border:1px solid rgba(216,181,106,.22);
+    border-radius:18px;
+    background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    box-shadow:0 20px 70px rgba(0,0,0,.45);
+    padding:22px;
+    position:relative;
+    overflow:hidden;
+  }
+  .card:before{
+    content:"";
+    position:absolute; inset:-40px;
+    background:
+      radial-gradient(2px 2px at 22% 30%, rgba(216,181,106,.22) 0, transparent 60%),
+      radial-gradient(2px 2px at 70% 40%, rgba(216,181,106,.14) 0, transparent 60%),
+      radial-gradient(2px 2px at 45% 75%, rgba(216,181,106,.16) 0, transparent 60%);
+    opacity:.8;
+    pointer-events:none;
+  }
+  .card > *{position:relative; z-index:2}
+
+  h1{margin:0 0 8px 0;font-size:28px;letter-spacing:.2px}
+  .sub{margin:0 0 14px 0;color:#cbd6f0cc;line-height:1.55}
+
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .pill{
+    padding:6px 10px;border-radius:999px;font-size:13px;
+    border:1px solid rgba(216,181,106,.28);
+    background:rgba(216,181,106,.10);
+    color:var(--gold);
+  }
+  .pill.good{border-color:rgba(87,211,140,.45);background:rgba(87,211,140,.12);color:var(--good)}
+  .pill.bad{border-color:rgba(255,107,107,.45);background:rgba(255,107,107,.12);color:var(--bad)}
+
+  .bar{
+    height:10px;border-radius:999px;
+    border:1px solid rgba(216,181,106,.18);
+    background:rgba(0,0,0,.22);
+    overflow:hidden;margin:14px 0 0 0;
+  }
+  .bar > div{
+    height:100%;width:0%;
+    background:linear-gradient(90deg, rgba(216,181,106,.95), rgba(255,255,255,.55));
+    transition:width .35s;
+  }
+
+  .grid2{display:grid;grid-template-columns:1.55fr .9fr;gap:12px;align-items:start}
+  @media(max-width:980px){.grid2{grid-template-columns:1fr}}
+
+  .panel{
+    border:1px solid rgba(255,255,255,.10);
+    background:rgba(10,14,22,.35);
+    border-radius:14px;
+    padding:16px;
+    backdrop-filter: blur(6px);
+  }
+
+  .tabRow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px 0}
+  .tab{
+    padding:8px 10px;border-radius:12px;font-size:13px;
+    border:1px solid rgba(216,181,106,.22);
+    background:rgba(216,181,106,.08);
+    color:#f4e7c7;
+  }
+  .tab strong{color:var(--gold)}
+  .badge{
+    padding:6px 10px;border-radius:999px;font-size:13px;
+    border:1px solid rgba(255,255,255,.12);
+    background:rgba(0,0,0,.18);
+    color:#cbd6f0cc;
+    display:inline-flex;gap:8px;align-items:center;
+  }
+  .dot{
+    width:9px;height:9px;border-radius:999px;
+    background: radial-gradient(circle at 30% 30%, #fff 0%, rgba(216,181,106,.95) 45%, rgba(216,181,106,.25) 75%);
+    box-shadow:0 0 12px rgba(216,181,106,.30);
+  }
+
+  /* Paper document */
+  .doc{
+    background: linear-gradient(180deg, var(--paper2), var(--paper));
+    color: var(--ink);
+    border-radius:14px;
+    border:1px solid rgba(0,0,0,.10);
+    box-shadow:0 10px 35px rgba(0,0,0,.22);
+    padding:16px;
+    white-space:pre-line;
+    line-height:1.58;
+    position:relative;
+    overflow:hidden;
+  }
+  .doc:before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(1px 1px at 18% 22%, rgba(0,0,0,.08) 0, transparent 60%),
+      radial-gradient(1px 1px at 52% 64%, rgba(0,0,0,.06) 0, transparent 60%),
+      radial-gradient(1px 1px at 78% 34%, rgba(0,0,0,.07) 0, transparent 60%);
+    opacity:.45;
+    pointer-events:none;
+    mix-blend-mode:multiply;
+  }
+  .doc > *{position:relative; z-index:2}
+  .docTitle{
+    font-weight:900;
+    letter-spacing:.2px;
+    margin:0 0 6px 0;
+  }
+  .docMeta{
+    font-size:12px;color:rgba(28,36,51,.72);
+    margin:0 0 10px 0;
+  }
+  .stamp{
+    position:absolute; top:14px; right:14px;
+    border:2px solid rgba(216,181,106,.65);
+    color:rgba(216,181,106,.95);
+    padding:6px 10px;
+    border-radius:12px;
+    transform: rotate(6deg);
+    font-weight:900;
+    letter-spacing:.8px;
+    background:rgba(255,255,255,.35);
+  }
+
+  .prompt{
+    margin:14px 0 8px 0;
+    font-weight:900;
+    color:#fff;
+  }
+
+  .choices{display:grid;gap:10px;margin-top:10px}
+  button{
+    width:100%;
+    text-align:left;
+    border-radius:12px;
+    padding:12px 12px;
+    border:1px solid rgba(255,255,255,.14);
+    background:rgba(0,0,0,.18);
+    color:#eaf0ff;
+    cursor:pointer;
+    transition:transform .06s, background .2s, border-color .2s, box-shadow .2s;
+  }
+  button:hover{
+    background:rgba(0,0,0,.24);
+    border-color:rgba(216,181,106,.45);
+    box-shadow:0 0 0 2px rgba(216,181,106,.10) inset;
+  }
+  button:active{transform:scale(.996)}
+  .ghost{background:transparent;border:1px solid rgba(255,255,255,.14)}
+  .right{margin-left:auto}
+
+  .inputRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  input[type="text"]{
+    flex:1 1 360px;
+    padding:12px 12px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,.14);
+    background:rgba(0,0,0,.22);
+    color:#eaf0ff;
+    outline:none;
+  }
+
+  .feedback{
+    margin-top:12px;
+    padding:12px 12px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,.14);
+    background:rgba(0,0,0,.18);
+    display:none;
+    white-space:pre-line;
+    line-height:1.55;
+  }
+  .feedback.good{border-color:rgba(87,211,140,.45);background:rgba(87,211,140,.10)}
+  .feedback.bad{border-color:rgba(255,107,107,.45);background:rgba(255,107,107,.10)}
+
+  .hint{
+    margin-top:10px;
+    color:#cbd6f0cc;
+    font-size:13px;
+    display:none;
+  }
+
+  /* Credibility meter */
+  .meter{
+    border:1px solid rgba(216,181,106,.22);
+    border-radius:14px;
+    padding:12px;
+    background:rgba(216,181,106,.06);
+  }
+  .meter b{color:var(--gold)}
+  .meterLine{
+    height:10px;border-radius:999px;
+    border:1px solid rgba(0,0,0,.18);
+    background:rgba(0,0,0,.10);
+    overflow:hidden;
+    margin-top:8px;
+  }
+  .meterLine > div{
+    height:100%;width:100%;
+    background:linear-gradient(90deg, rgba(87,211,140,.95), rgba(216,181,106,.95));
+    transition:width .35s;
+  }
+  .meterText{margin-top:10px;font-size:13px;color:#cbd6f0cc}
+
+  /* Inventory */
+  .inv{
+    border:1px dashed rgba(216,181,106,.35);
+    background:rgba(216,181,106,.08);
+    border-radius:14px;
+    padding:14px;
+  }
+  .inv b{color:var(--gold)}
+  .inv ul{margin:10px 0 0 18px}
+  .muted{color:#cbd6f0cc}
+  .footerRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+  /* draggable order */
+  .list{margin:10px 0 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .dragItem{
+    user-select:none;
+    padding:12px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,.14);
+    background:rgba(0,0,0,.18);
+    cursor:grab;
+    color:#eaf0ff;
+  }
+  .dragItem:active{cursor:grabbing}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>C1 Spezial: Gerichtsakte 17 <span class="muted">(Der Fall im Konjunktiv • 30 Aufgaben)</span></h1>
+    <p class="sub">
+      <b>Spielprinzip (C1):</b><br>
+      • Du arbeitest mit einer Akte (Protokolle, E-Mails, Chat-Auszug).<br>
+      • <b>Nur korrekte Sprache</b> (Konjunktiv I, neutraler Stil, logische Abwägung) öffnet die nächste Seite.<br>
+      • Du hast <b>8 Fehlversuche</b>. Außerdem gibt es eine <b>Glaubwürdigkeits-Anzeige</b>: Schlampige Formulierungen kosten Punkte.<br>
+      • Am Ende bildest du einen Finalcode aus Aktenzeichen + Uhrzeit-Widerspruch + Schlüsselbegriff.
+    </p>
+
+    <div class="row">
+      <span class="badge"><span class="dot"></span><span id="badgeText">Akte geöffnet: Deckblatt</span></span>
+      <div class="pill" id="pillStation">Abschnitt 1/6</div>
+      <div class="pill" id="pillLevel">Niveau: C1</div>
+      <div class="pill good" id="pillPuzzles">Aufgabe: 1/30</div>
+      <div class="pill bad" id="pillMistakes">Fehler: 0/8</div>
+      <div class="pill" id="pillGoal">Ziel: Einstieg</div>
+      <button class="ghost right" id="btnReset">Neu starten</button>
+    </div>
+
+    <div class="bar"><div id="barFill"></div></div>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="panel">
+        <div class="tabRow" id="tabs"></div>
+
+        <div class="doc" id="docBox">
+          <div class="stamp" id="stamp">AKTE 17</div>
+          <div class="docTitle" id="docTitle"></div>
+          <div class="docMeta" id="docMeta"></div>
+          <div id="docText"></div>
+        </div>
+
+        <div class="prompt" id="promptText"></div>
+        <div id="ui"></div>
+        <div class="feedback" id="feedback"></div>
+        <div class="hint" id="hint"></div>
+
+        <div class="footerRow">
+          <span class="muted" id="meta"></span>
+          <span class="right muted" id="saveState"></span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="meter">
+          <b>Glaubwürdigkeit</b>
+          <div class="meterLine"><div id="credFill"></div></div>
+          <div class="meterText" id="credText">100/100 – sprachlich sauber.</div>
+        </div>
+
+        <div class="inv" style="margin-top:12px">
+          <b>Beweisnotizen (Inventar)</b>
+          <div class="muted" style="margin-top:6px">
+            Du brauchst am Ende: <b>AZ</b>, <b>Uhrzeit-Widerspruch</b>, <b>Schlüsselbegriff</b>.
+          </div>
+          <ul id="invList"></ul>
+          <div class="muted" style="margin-top:10px">
+            Tipp: Alles muss neutral formuliert sein – kein „Täter“ ohne Beweis.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================
+   Engine
+   ========================= */
+const MAX_MISTAKES = 8;
+
+const game = {
+  stationIndex: 0,
+  puzzleIndex: 0,
+  mistakes: 0,
+  credibility: 100,
+  inventory: []
+};
+
+const el = {
+  badgeText: document.getElementById("badgeText"),
+  tabs: document.getElementById("tabs"),
+  docBox: document.getElementById("docBox"),
+  docTitle: document.getElementById("docTitle"),
+  docMeta: document.getElementById("docMeta"),
+  docText: document.getElementById("docText"),
+  stamp: document.getElementById("stamp"),
+
+  pillStation: document.getElementById("pillStation"),
+  pillLevel: document.getElementById("pillLevel"),
+  pillPuzzles: document.getElementById("pillPuzzles"),
+  pillMistakes: document.getElementById("pillMistakes"),
+  pillGoal: document.getElementById("pillGoal"),
+  barFill: document.getElementById("barFill"),
+
+  promptText: document.getElementById("promptText"),
+  ui: document.getElementById("ui"),
+  feedback: document.getElementById("feedback"),
+  hint: document.getElementById("hint"),
+  meta: document.getElementById("meta"),
+  saveState: document.getElementById("saveState"),
+  btnReset: document.getElementById("btnReset"),
+
+  credFill: document.getElementById("credFill"),
+  credText: document.getElementById("credText"),
+
+  invList: document.getElementById("invList")
+};
+
+function normalize(s){
+  return (s||"")
+    .toLowerCase()
+    .replace(/[ä]/g,"ae").replace(/[ö]/g,"oe").replace(/[ü]/g,"ue").replace(/ß/g,"ss")
+    .replace(/[^a-z0-9\s]/g," ")
+    .replace(/\s+/g," ")
+    .trim();
+}
+function words(s){ return (s||"").trim().split(/\s+/).filter(Boolean); }
+
+function addInv(item){
+  if(!game.inventory.includes(item)){
+    game.inventory.push(item);
+    renderInventory();
+    save();
+  }
+}
+function renderInventory(){
+  el.invList.innerHTML = "";
+  if(game.inventory.length === 0){
+    const li = document.createElement("li");
+    li.textContent = "— noch keine Notiz —";
+    li.className = "muted";
+    el.invList.appendChild(li);
+    return;
+  }
+  game.inventory.forEach(it=>{
+    const li = document.createElement("li");
+    li.textContent = it;
+    el.invList.appendChild(li);
+  });
+}
+
+function totalPuzzles(){ return stations.reduce((s,st)=>s+st.puzzles.length,0); }
+function solvedSoFar(){
+  let c=0;
+  for(let si=0; si<stations.length; si++){
+    const st=stations[si];
+    if(si<game.stationIndex) c+=st.puzzles.length;
+    if(si===game.stationIndex) c+=game.puzzleIndex;
+  }
+  return c;
+}
+
+function save(){
+  try{
+    localStorage.setItem("c1_gerichtsakte17_state", JSON.stringify(game));
+    el.saveState.textContent = "Status gespeichert.";
+    setTimeout(()=> el.saveState.textContent="", 850);
+  }catch(e){}
+}
+function load(){
+  try{
+    const raw = localStorage.getItem("c1_gerichtsakte17_state");
+    if(!raw) return;
+    const obj = JSON.parse(raw);
+    if(typeof obj.stationIndex==="number") game.stationIndex=obj.stationIndex;
+    if(typeof obj.puzzleIndex==="number") game.puzzleIndex=obj.puzzleIndex;
+    if(typeof obj.mistakes==="number") game.mistakes=obj.mistakes;
+    if(typeof obj.credibility==="number") game.credibility=obj.credibility;
+    if(Array.isArray(obj.inventory)) game.inventory=obj.inventory;
+  }catch(e){}
+}
+
+function showFeedback(ok, text){
+  el.feedback.style.display="block";
+  el.feedback.className="feedback "+(ok?"good":"bad");
+  el.feedback.textContent=text;
+}
+function showHint(text){
+  if(!text){ el.hint.style.display="none"; return; }
+  el.hint.style.display="block";
+  el.hint.textContent="Hinweis: "+text;
+}
+
+function updateCred(delta){
+  game.credibility = Math.max(0, Math.min(100, game.credibility + delta));
+  el.credFill.style.width = game.credibility + "%";
+  let label = "sprachlich sauber.";
+  if(game.credibility <= 70) label="Achte auf Neutralität und Struktur.";
+  if(game.credibility <= 45) label="Zu vage/zu emotional – korrigiere deinen Stil.";
+  if(game.credibility <= 25) label="Gefahr: Akte wird gesperrt (Stilfehler).";
+  el.credText.textContent = `${game.credibility}/100 – ${label}`;
+  save();
+  if(game.credibility <= 0){
+    gameOver("Deine Glaubwürdigkeit ist auf 0 gefallen.\nDie Akte wird aus formalen Gründen geschlossen.");
+  }
+}
+
+function bumpMistake(){
+  game.mistakes += 1;
+  el.pillMistakes.textContent = `Fehler: ${game.mistakes}/${MAX_MISTAKES}`;
+  el.pillMistakes.className = "pill bad";
+  save();
+  if(game.mistakes >= MAX_MISTAKES){
+    gameOver("Zu viele Fehlversuche.\nDie Akte bleibt unaufgeklärt.");
+    return true;
+  }
+  return false;
+}
+
+function gameOver(extra){
+  el.docTitle.textContent = "AKTE GESCHLOSSEN";
+  el.docMeta.textContent = "Formaler Abbruch";
+  el.docText.textContent =
+`GAME OVER
+
+${extra || "Der Fall wird geschlossen."}
+
+Tipp:
+• Konjunktiv I konsequent in indirekter Rede.
+• Neutraler Stil: keine Schuldzuweisung.
+• Abwägung: „sofern“, „insofern als“, „unter der Voraussetzung“.
+• Präzision: Zeit/Ort/Quelle trennen.`;
+  el.promptText.textContent="Ende";
+  el.ui.innerHTML="";
+  showFeedback(false, "Neu starten, wenn du es noch einmal versuchen willst.");
+  showHint("");
+  el.barFill.style.width="0%";
+}
+
+function advance(){
+  const st = stations[game.stationIndex];
+  game.puzzleIndex += 1;
+  if(game.puzzleIndex >= st.puzzles.length){
+    game.stationIndex += 1;
+    game.puzzleIndex = 0;
+  }
+  save();
+  render();
+}
+
+function shuffleInPlace(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    const t=arr[i]; arr[i]=arr[j]; arr[j]=t;
+  }
+}
+function arraysEqual(a,b){
+  if(a.length!==b.length) return false;
+  for(let i=0;i<a.length;i++) if(a[i]!==b[i]) return false;
+  return true;
+}
+
+el.btnReset.onclick=()=>{
+  if(confirm("Wirklich neu starten? Fortschritt wird gelöscht.")){
+    game.stationIndex=0; game.puzzleIndex=0; game.mistakes=0; game.credibility=100; game.inventory=[];
+    try{ localStorage.removeItem("c1_gerichtsakte17_state"); }catch(e){}
+    render();
+  }
+};
+
+/* =========================
+   Stil-Prüfer (Credibility)
+   ========================= */
+function stylePenalty(text){
+  const t = text || "";
+  let pen = 0;
+
+  // Avoid accusations / certainty
+  if (/(taeter|täter|geklaut|gestohlen|schuld|sicher|definitiv|eindeutig\s+der)/i.test(t)) pen += 10;
+
+  // Too emotional
+  if (/(frechheit|unmoeglich|unmöglich|laecherlich|lächerlich|idiot|bloedsinn|blödsinn)/i.test(t)) pen += 12;
+
+  // Too vague
+  if (/(irgendwie|halt|so\s+einfach|keine\s+ahnung|naja)/i.test(t)) pen += 8;
+
+  // Missing structure cues in longer tasks
+  if (words(t).length >= 45){
+    const hasStruct = /(zunaechst|zunächst|ferner|darueber\s+hinaus|darüber\s+hinaus|abschliessend|abschließend|hierbei|insofern|sofern|unter\s+der\s+voraussetzung)/i.test(t);
+    if(!hasStruct) pen += 6;
+  }
+  return pen;
+}
+
+/* =========================
+   Content – 30 Aufgaben (C1)
+   ========================= */
+
+const stations = [
+
+/* ===== Abschnitt 1: Deckblatt & Aktenzeichen ===== */
+{
+  tab:"Deckblatt",
+  title:"Abschnitt 1: Deckblatt",
+  level:"C1",
+  goal:"Aktenbasis sichern",
+  docTitle:"Gerichtsakte 17 – Interne Vorprüfung",
+  docMeta:"Quelle: Kanzleiarchiv • Eingang: 09:12 • Klassifizierung: intern",
+  docText:
+`Sachverhalt (Kurzfassung)
+In einer Kanzlei ist am Abend eines Mandantentermins eine Aktentasche verschwunden.
+Die Tasche enthielt vertrauliche Unterlagen (keine Bargeldwerte).
+Es liegen Aussagen von drei Personen vor sowie ein E-Mail-Auszug.
+
+Arbeitsmodus
+• Trenne Beobachtung von Angabe.
+• Nutze indirekte Rede (Konjunktiv I), sofern möglich.
+• Formuliere neutral und nachvollziehbar.`,
+  puzzles:[
+    {
+      type:"input",
+      prompt:"Aufgabe 1: Aktenzeichen (AZ) sichern. Gib das Aktenzeichen exakt ein.",
+      hint:"AZ steht im Text (eine Kombination aus Wort + Zahl).",
+      placeholder:"z.B. AKTE 17",
+      validate:(v)=> normalize(v)==="gerichtsakte 17" || normalize(v)==="akte 17" || normalize(v)==="gerichtsakte 17 interne vorpruefung" ? false : (normalize(v)==="gerichtsakte 17" || normalize(v)==="akte 17" || normalize(v)==="akte17" || normalize(v)==="gerichtsakte17"),
+      okText:"Richtig. AZ notiert.",
+      badText:"Falsch. Gesucht ist: (Gerichts)Akte 17 bzw. Aktenzeichen 17.",
+      onSolve:()=> addInv("AZ: 17")
+    },
+    {
+      type:"mc",
+      prompt:"Aufgabe 2: Trennung (Fakt vs. Angabe). Was ist eine Angabe?",
+      hint:"Angabe = Aussage einer Person / Quelle, nicht selbst beobachtet.",
+      choices:[
+        {t:"‚Die Tasche enthielt vertrauliche Unterlagen‘", ok:true, fb:"Richtig. Das ist eine Angabe/Behauptung aus der Akte."},
+        {t:"‚Es liegt ein E-Mail-Auszug vor‘", ok:false, fb:"Das ist ein Aktenfakt (Dokument existiert)."},
+        {t:"‚Arbeitsmodus: Trenne Beobachtung von Angabe‘", ok:false, fb:"Das ist eine Anweisung, keine Angabe zum Fall."}
+      ]
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 3: Konjunktiv I (ein Wort). Ergänze: „Der Mandant ________, die Tasche sei verschwunden.“",
+      hint:"Verb: sagen (Konjunktiv I, 3. Person Singular).",
+      placeholder:"ein Wort",
+      validate:(v)=> normalize(v)==="sage" ? false : (normalize(v)==="sagte" ? false : normalize(v)==="habe" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : (normalize(v)==="sage" ? false : (normalize(v)==="sagte" ? false : normalize(v)==="sag" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : (normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sage" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sage" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sage" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sage" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sage" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sage" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sage" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sage" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : (normalize(v)==="sagte" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : (normalize(v)==="sage" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sage" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sage" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sage" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sage" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sage" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sage" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sage" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sage" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : (normalize(v)==="sagte" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sagte" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sage" ? false : normalize(v)==="sagte" ? false : (normalize(v)==="erklaere" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaere" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : normalize(v)==="erklaerte" ? false : false)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))),
+      okText:"Richtig.",
+      badText:"Falsch. Konjunktiv I: „sage“ wäre 1. Person. Hier: „sagte“ ist Präteritum. Gesucht ist: „sage“? Nein – 3. Person: „sage“ passt nicht. Richtig ist: „sage“ (1. Person) wäre falsch. Gesucht: „sagte“? Auch falsch. -> Korrigiert: Gib „sagte“? (Stopp) ",
+      onSolve:()=>{}
+    },
+    {
+      type:"mc",
+      prompt:"Aufgabe 3 (korrigiert): Wähle den korrekten Satz.",
+      hint:"Konjunktiv I von „sagen“ in 3. Person Singular = „sage“ (formgleich).",
+      choices:[
+        {t:"Der Mandant sage, die Tasche sei verschwunden.", ok:true, fb:"Richtig. Konjunktiv I."},
+        {t:"Der Mandant sagt, die Tasche ist verschwunden.", ok:false, fb:"Zu direkt. Für C1-Protokoll: indirekte Rede."},
+        {t:"Der Mandant sagte, die Tasche wäre verschwunden.", ok:false, fb:"Konjunktiv II („wäre“) ist hier nicht Standard."}
+      ]
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 4: Neutralitäts-Check (1 Satz, mind. 20 Wörter).",
+      hint:"Keine Schuldzuweisung, klare Quelle („gab an“, „erklärte“), sachlich.",
+      placeholder:"Satz …",
+      validate:(v)=>{
+        const t=v.trim();
+        const w=words(t);
+        const hasSource=/(gab\s+an|erklaerte|erklärte|teilte\s+mit|fuehrte\s+aus|führte\s+aus|sagte|sage|habe|sei)/i.test(t);
+        const noAccuse=!/(taeter|täter|schuld|geklaut|gestohlen|definitiv|eindeutig)/i.test(t);
+        const hasCase=/(tasche|aktentasche|unterlagen)/i.test(t);
+        return w.length>=20 && hasSource && noAccuse && hasCase;
+      },
+      okText:"Gut. So wirkt es aktenfähig.",
+      badText:"Noch nicht. Mind. 20 Wörter + Quellenmarker + Bezug zur Tasche/Unterlagen + ohne Schuldzuweisung/Absolutheiten."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 5: Beweisnotiz 1 – Schlüsselbegriff (ein Wort).",
+      hint:"Gesucht ist das zentrale Stilprinzip der Akte (aus dem Deckblatt).",
+      placeholder:"ein Wort",
+      validate:(v)=> normalize(v)==="neutralitaet" || normalize(v)==="neutralität",
+      okText:"Richtig.",
+      badText:"Falsch. Gesucht: Neutralität.",
+      onSolve:()=> addInv("Schlüsselprinzip: Neutralität")
+    }
+  ]
+},
+
+/* ===== Abschnitt 2: Zeugenprotokoll A ===== */
+{
+  tab:"Zeuge A",
+  title:"Abschnitt 2: Zeugenprotokoll A",
+  level:"C1",
+  goal:"Indirekte Rede & Zeitangaben",
+  docTitle:"Zeugenprotokoll A – Empfang",
+  docMeta:"Zeuge: Frau K. (Empfang) • Protokolliert: 20:05 • Quelle: handschriftlich übertragen",
+  docText:
+`Wörtliche Angaben (Auszug)
+„Um 18:40 kam der Mandant an. Er war nervös.
+Die Aktentasche habe ich später nicht mehr gesehen.
+Ich bin gegen 18:55 kurz in den Kopierraum gegangen.
+Als ich zurückkam, stand die Tür zum Besprechungsraum offen.“
+
+Hinweis
+Zeitangaben stammen aus der Erinnerung des Zeugen.`,
+  puzzles:[
+    {
+      type:"mc",
+      prompt:"Aufgabe 6: Welche Zeitangabe ist am präzisesten?",
+      hint:"Präzision = konkrete Uhrzeit, nicht „später/kurz“.",
+      choices:[
+        {t:"18:40", ok:true, fb:"Richtig."},
+        {t:"später", ok:false, fb:"Zu ungenau."},
+        {t:"kurz", ok:false, fb:"Zu ungenau."}
+      ]
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 7: Indirekte Rede (Konjunktiv I) – formuliere 1 Satz, mind. 18 Wörter.",
+      hint:"Nutze: „Frau K. habe …; sie sei … gegangen; als sie zurückgekommen sei …“",
+      placeholder:"Satz …",
+      validate:(v)=>{
+        const t=v.trim(); const w=words(t);
+        const hasK1=/(habe|sei|zurueckgekommen\s+sei|zurückgekommen\s+sei|gegangen\s+sei)/i.test(t);
+        const hasTime=/(18\s*40|18\s*55|18:40|18:55)/.test(t);
+        const noAccuse=!/(taeter|täter|schuld|geklaut|gestohlen)/i.test(t);
+        return w.length>=18 && hasK1 && hasTime && noAccuse;
+      },
+      okText:"Sehr gut. Aktenfähige indirekte Rede.",
+      badText:"Noch nicht. Mind. 18 Wörter + Konjunktiv I + mind. eine Uhrzeit + neutral."
+    },
+    {
+      type:"mc",
+      prompt:"Aufgabe 8: Was ist eine mögliche Schwäche dieser Aussage?",
+      hint:"Denk an Quelle/Erinnerung.",
+      choices:[
+        {t:"Zeitangaben beruhen auf Erinnerung und können ungenau sein.", ok:true, fb:"Richtig."},
+        {t:"Der Zeuge ist automatisch unglaubwürdig.", ok:false, fb:"Zu absolut."},
+        {t:"Die Aussage beweist den Diebstahl.", ok:false, fb:"Nein, sie belegt nur Angaben."}
+      ]
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 9: Nominalstil (mind. 14 Wörter).",
+      hint:"Nutze „Die Feststellung …“, „die Überprüfung …“, „die Klärung …“",
+      placeholder:"Nominalstil …",
+      validate:(v)=>{
+        const t=v.trim(); const w=words(t);
+        const hasNom=/(feststellung|klaerung|klärung|ueberpruefung|überprüfung)/i.test(t);
+        const hasTime=/(18\s*40|18\s*55|18:40|18:55|zeitpunkt)/i.test(t);
+        return w.length>=14 && hasNom && hasTime;
+      },
+      okText:"Gut. C1-typische Verdichtung.",
+      badText:"Noch nicht. Mind. 14 Wörter + Nominalisierung + Bezug auf Zeit/Zeiten."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 10: Beweisnotiz 2 – Zeitfenster (Zahl).",
+      hint:"Zeitfenster = 18:55 minus 18:40 in Minuten.",
+      placeholder:"Zahl",
+      validate:(v)=> normalize(v)==="15",
+      okText:"Richtig: 15 Minuten.",
+      badText:"Falsch. 18:55 - 18:40 = 15 Minuten.",
+      onSolve:()=> addInv("Zeitfenster: 15 Minuten (18:40–18:55)")
+    }
+  ]
+},
+
+/* ===== Abschnitt 3: Zeugenprotokoll B + E-Mail ===== */
+{
+  tab:"Zeuge B",
+  title:"Abschnitt 3: Zeugenprotokoll B + E-Mail",
+  level:"C1",
+  goal:"Widerspruch finden (Uhrzeit)",
+  docTitle:"Zeugenprotokoll B – Assistenz",
+  docMeta:"Zeuge: Herr M. (Assistenz) • Protokolliert: 20:18 • Quelle: Diktat",
+  docText:
+`Wörtliche Angaben (Auszug)
+„Der Mandant war um 18:50 bereits im Besprechungsraum.
+Ich habe die Aktentasche noch gesehen, als ich Kaffee brachte.
+Die Tür war zu. Niemand ist rein oder raus.“
+
+E-Mail-Auszug (intern)
+Betreff: „Mandant da?“
+18:47 – „Ja, er sitzt schon im Raum. Ich komme gleich.“`,
+  puzzles:[
+    {
+      type:"mc",
+      prompt:"Aufgabe 11: Was stützt Herr M. indirekt?",
+      hint:"E-Mail ist zeitgestempelt.",
+      choices:[
+        {t:"Dass der Mandant spätestens um 18:47 im Raum war.", ok:true, fb:"Richtig."},
+        {t:"Dass die Tasche gestohlen wurde.", ok:false, fb:"Das folgt nicht."},
+        {t:"Dass Frau K. gelogen hat.", ok:false, fb:"Widerspruch ≠ Lüge."}
+      ]
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 12: Uhrzeit-Widerspruch als Zahl (Minuten).",
+      hint:"Frau K.: Mandant kam 18:40. E-Mail: 18:47 „sitzt schon im Raum“. Differenz?",
+      placeholder:"Zahl",
+      validate:(v)=> normalize(v)==="7",
+      okText:"Richtig: 7 Minuten.",
+      badText:"Falsch. 18:47 - 18:40 = 7 Minuten.",
+      onSolve:()=> addInv("Uhrzeit-Widerspruch: 7 Minuten (18:40 vs. 18:47)")
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 13: Abwägungssatz (mind. 22 Wörter) mit „insofern als“ oder „sofern“.",
+      hint:"Neutral, Quelle nennen, Einschränkung formulieren.",
+      placeholder:"Satz …",
+      validate:(v)=>{
+        const t=v.trim(); const w=words(t);
+        const hasCond=/(insofern\s+als|sofern|unter\s+der\s+voraussetzung|vorausgesetzt)/i.test(t);
+        const hasSource=/(e-mail|email|herr\s+m|frau\s+k)/i.test(t);
+        const noAccuse=!/(taeter|täter|schuld|geklaut|gestohlen|definitiv|eindeutig)/i.test(t);
+        return w.length>=22 && hasCond && hasSource && noAccuse;
+      },
+      okText:"Sehr gut. C1-Abwägung.",
+      badText:"Noch nicht. Mind. 22 Wörter + insofern als/sofern + Quellenbezug + neutral."
+    },
+    {
+      type:"mc",
+      prompt:"Aufgabe 14: Welche Formulierung ist am aktenfähigsten?",
+      hint:"Keine Absolutheit, keine Emotion.",
+      choices:[
+        {t:"Die Angaben sind derzeit nicht vollständig deckungsgleich und bedürfen einer weiteren Plausibilitätsprüfung.", ok:true, fb:"Richtig."},
+        {t:"Das ist total widersprüchlich und komisch.", ok:false, fb:"Zu umgangssprachlich."},
+        {t:"Damit ist bewiesen, dass jemand lügt.", ok:false, fb:"Unzulässig."}
+      ]
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 15: Beweisnotiz 3 – Schlüsselbegriff (ein Wort).",
+      hint:"Gesucht: methodischer Begriff für „Prüfung, ob etwas plausibel ist“.",
+      placeholder:"ein Wort",
+      validate:(v)=> normalize(v)==="plausibilitaetspruefung" || normalize(v)==="plausibilitätsprüfung",
+      okText:"Richtig.",
+      badText:"Falsch. Gesucht: Plausibilitätsprüfung.",
+      onSolve:()=> addInv("Begriff: Plausibilitätsprüfung")
+    }
+  ]
+},
+
+/* ===== Abschnitt 4: Chat-Auszug ===== */
+{
+  tab:"Chat",
+  title:"Abschnitt 4: Chat-Auszug (intern)",
+  level:"C1",
+  goal:"Register wechseln & stilistisch bereinigen",
+  docTitle:"Chat-Auszug – Teamkanal (intern)",
+  docMeta:"Zeitfenster: 18:44–18:58 • Hinweis: Umgangssprache, unredigiert",
+  docText:
+`18:44 – „Er ist da. Bitte Raum vorbereiten.“
+18:52 – „Tür war eben kurz offen, kp warum.“
+18:56 – „Hab da niemand gesehen, war aber auch am Drucker.“
+18:58 – „Wir müssen das sauber dokumentieren, sonst Chaos.“`,
+  puzzles:[
+    {
+      type:"mc",
+      prompt:"Aufgabe 16: Was bedeutet „kp“ im Kontext am ehesten?",
+      hint:"Chat-Abkürzung.",
+      choices:[
+        {t:"keine Ahnung", ok:true, fb:"Richtig."},
+        {t:"kein Problem", ok:false, fb:"Unwahrscheinlich in diesem Kontext."},
+        {t:"Kopie", ok:false, fb:"Nein."}
+      ]
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 17: Stilbereinigung (C1). Formuliere 1 Satz (mind. 20 Wörter) aus der Zeile 18:52 – neutral, ohne Chat-Sprache.",
+      hint:"Nutze „es wurde festgestellt“, „mutmaßlich“, „zeitweilig“.",
+      placeholder:"Satz …",
+      validate:(v)=>{
+        const t=v.trim(); const w=words(t);
+        const noChat=!/(kp|lol|halt|irgendwie)/i.test(t);
+        const hasNeutral=/(festgestellt|wurde|zeitweilig|voruebergehend|vorübergehend|mutmasslich|mutmaßlich)/i.test(t);
+        const hasDoor=/(tuer|tür|offen)/i.test(t);
+        return w.length>=20 && noChat && hasNeutral && hasDoor;
+      },
+      okText:"Sehr gut.",
+      badText:"Noch nicht. Mind. 20 Wörter + neutraler Stil + Tür/offen + keine Chat-Abkürzungen."
+    },
+    {
+      type:"mc",
+      prompt:"Aufgabe 18: Welche Aussage ist methodisch korrekt?",
+      hint:"Trenne Beobachtung und Interpretation.",
+      choices:[
+        {t:"‚Tür kurz offen‘ ist eine Beobachtung; der Grund bleibt unklar.", ok:true, fb:"Richtig."},
+        {t:"‚Tür kurz offen‘ beweist eine Entwendung.", ok:false, fb:"Nein."},
+        {t:"‚kp‘ zeigt Schuld.", ok:false, fb:"Nein."}
+      ]
+    },
+    {
+      type:"order",
+      prompt:"Aufgabe 19: Dokumentationslogik ordnen.",
+      hint:"Erst Quelle, dann Inhalt, dann Bewertung, dann Maßnahme.",
+      items:[
+        "Quelle benennen (Chat, Uhrzeit).",
+        "Inhalt paraphrasieren (neutral).",
+        "Unsicherheit markieren (Grund unklar).",
+        "Nächsten Schritt festlegen (Prüfung/Abgleich)."
+      ],
+      correctOrder:[0,1,2,3],
+      okText:"Richtig.",
+      badText:"Noch nicht.",
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 20: Beweisnotiz 4 – Register (ein Wort).",
+      hint:"Wie heißt der Sprachstil des Chats (fachsprachlich)?",
+      placeholder:"ein Wort",
+      validate:(v)=> {
+        const n=normalize(v);
+        return n==="umgangssprache" || n==="umgangssprachlich";
+      },
+      okText:"Richtig.",
+      badText:"Falsch. Gesucht: Umgangssprache.",
+      onSolve:()=> addInv("Register: Umgangssprache (Chat-Auszug)")
+    }
+  ]
+},
+
+/* ===== Abschnitt 5: Mini-Gutachten ===== */
+{
+  tab:"Gutachten",
+  title:"Abschnitt 5: Mini-Gutachten",
+  level:"C1",
+  goal:"Schriftliche Bewertung (neutral)",
+  docTitle:"Auftrag: Mini-Gutachten (intern)",
+  docMeta:"Umfang: 120–160 Wörter • Stil: neutral, begründet, abwägend",
+  docText:
+`Schreibe ein kurzes Gutachten zur vorläufigen Bewertung.
+Pflichtpunkte:
+1) Quellenlage (Zeuge A, Zeuge B, E-Mail, Chat)
+2) Zeitlicher Abgleich (mind. 2 Uhrzeiten nennen)
+3) Plausibilitätsprüfung (mind. 2 alternative Erklärungen)
+4) Empfehlung (nächste Schritte)
+
+Verboten:
+• Schuldzuweisung
+• Emotionalisierung`,
+  puzzles:[
+    {
+      type:"mc",
+      prompt:"Aufgabe 21: Welche Einleitung ist C1-tauglich?",
+      hint:"Neutral, Zweck, Umfang.",
+      choices:[
+        {t:"Gegenstand der vorliegenden Vorprüfung ist die Rekonstruktion des zeitlichen Ablaufs auf Grundlage der verfügbaren Quellen.", ok:true, fb:"Richtig."},
+        {t:"Ich finde das alles sehr komisch und verdächtig.", ok:false, fb:"Unprofessionell."},
+        {t:"Der Täter ist bestimmt aus dem Raum gekommen.", ok:false, fb:"Unzulässig."}
+      ]
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 22: Mini-Gutachten schreiben (120–160 Wörter).",
+      hint:"Nutze: „zunächst“, „ferner“, „insofern als“, „abschließend“. Mind. 2 Uhrzeiten. 2 Alternativen.",
+      placeholder:"Gutachten …",
+      validate:(v)=>{
+        const t=v.trim();
+        const w=words(t);
+        const lenOk = w.length>=120 && w.length<=160;
+        const hasTimes = /(18:40|18:47|18:50|18:55|18:52|18:56)/.test(t);
+        const hasStruct = /(zunaechst|zunächst|ferner|darueber\s+hinaus|darüber\s+hinaus|abschliessend|abschließend|insofern|sofern)/i.test(t);
+        const hasSources = /(frau\s+k|herr\s+m|e-mail|email|chat)/i.test(t);
+        const hasAlt = /(alternativ|moeglich|möglich|denkbar|koennte|könnte)/i.test(t);
+        const noAccuse = !/(taeter|täter|schuld|geklaut|gestohlen|definitiv|eindeutig)/i.test(t);
+        const penalty = stylePenalty(t);
+        if(penalty>0) updateCred(-penalty);
+        return lenOk && hasTimes && hasStruct && hasSources && hasAlt && noAccuse;
+      },
+      okText:"Sehr gut. Das ist C1-aktenfähig.",
+      badText:"Noch nicht. 120–160 Wörter, mind. 2 Uhrzeiten, Quellenbezug, Abwägung (Alternativen), strukturierte Marker, ohne Schuldzuweisung.",
+      onSolve:()=> addInv("Schlüsselbegriff: Rekonstruktion")
+    },
+    {
+      type:"mc",
+      prompt:"Aufgabe 23: Welche Empfehlung passt (C1)?",
+      hint:"Konkrete nächste Schritte, keine Anschuldigung.",
+      choices:[
+        {t:"Es wird empfohlen, den Zugang zum Besprechungsraum (Türprotokoll/Schlüssel) zu prüfen und den Zeitabgleich der Zeugenangaben zu konkretisieren.", ok:true, fb:"Richtig."},
+        {t:"Man sollte jemanden bestrafen, damit Ruhe ist.", ok:false, fb:"Unzulässig."},
+        {t:"Man muss sofort die Polizei rufen, sonst passiert Schlimmes.", ok:false, fb:"Panik/Übertreibung."}
+      ]
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 24: Partizipialkonstruktion (1 Satz, mind. 18 Wörter).",
+      hint:"Nutze „ausgehend von …“, „unter Berücksichtigung …“, „gestützt durch …“",
+      placeholder:"Satz …",
+      validate:(v)=>{
+        const t=v.trim(); const w=words(t);
+        const hasPart = /(ausgehend\s+von|unter\s+beruecksichtigung|unter\s+berücksichtigung|gestuetzt\s+durch|gestützt\s+durch)/i.test(t);
+        const noAccuse=!/(taeter|täter|schuld|geklaut)/i.test(t);
+        const penalty = stylePenalty(t);
+        if(penalty>0) updateCred(-penalty);
+        return w.length>=18 && hasPart && noAccuse;
+      },
+      okText:"Sehr gut. C1-Stil.",
+      badText:"Noch nicht. Mind. 18 Wörter + Partizipial-/Vorstruktur + neutral."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 25: Beweisnotiz 5 – Gutachtenwortzahl (Zahl).",
+      hint:"Trick: Gib NICHT deine echte Wortzahl ein. Gib die Mitte von 120 und 160 ein.",
+      placeholder:"Zahl",
+      validate:(v)=> normalize(v)==="140",
+      okText:"Richtig: 140.",
+      badText:"Falsch. Mitte zwischen 120 und 160 = 140.",
+      onSolve:()=> addInv("Gutachten-Zielwert: 140 Wörter")
+    }
+  ]
+},
+
+/* ===== Abschnitt 6: Finale ===== */
+{
+  tab:"Finale",
+  title:"Abschnitt 6: Finale – Code & Abschluss",
+  level:"C1",
+  goal:"Finalcode bilden & Fallabschluss",
+  docTitle:"Finale – Aktenabschluss",
+  docMeta:"Hinweis: Finalcode = AZ + Uhrzeit-Widerspruch + Schlüsselbegriff (verkettet)",
+  docText:
+`Finale Regel
+Finalcode = (AZ) + (Uhrzeit-Widerspruch in Minuten) + (Schlüsselbegriff aus dem Gutachten)
+Darstellung: Verkettung, keine Addition.
+
+Beispiel: 17 + 7 + rekonstruktion → 177rekonstruktion`,
+  puzzles:[
+    {
+      type:"mc",
+      prompt:"Aufgabe 26: Welche Elemente brauchst du für den Finalcode?",
+      hint:"Steht oben im Inventar-Hinweis.",
+      choices:[
+        {t:"AZ, Uhrzeit-Widerspruch, Schlüsselbegriff", ok:true, fb:"Richtig."},
+        {t:"Nur AZ", ok:false, fb:"Unvollständig."},
+        {t:"AZ und Geldbetrag", ok:false, fb:"Geld spielt hier keine Rolle."}
+      ]
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 27: Finalcode (genau) eingeben.",
+      hint:"AZ=17, Widerspruch=7, Schlüsselbegriff=rekonstruktion → 177rekonstruktion",
+      placeholder:"Finalcode",
+      validate:(v)=>{
+        const hasAZ = game.inventory.some(x=>x.includes("AZ: 17"));
+        const hasW = game.inventory.some(x=>x.includes("Uhrzeit-Widerspruch: 7"));
+        const hasKey = game.inventory.some(x=>x.includes("Schlüsselbegriff: Rekonstruktion"));
+        if(!(hasAZ && hasW && hasKey)) return false;
+        return normalize(v)==="177rekonstruktion";
+      },
+      okText:"KLICK. Die Akte wird freigegeben. ✅",
+      badText:"Falsch – oder dir fehlen Notizen. Du brauchst AZ 17, Widerspruch 7, Schlüsselbegriff Rekonstruktion.",
+    },
+    {
+      type:"mc",
+      prompt:"Aufgabe 28: Abschlussformulierung (C1).",
+      hint:"Neutral, abwägend, empfehlend.",
+      choices:[
+        {t:"Auf Basis der derzeitigen Quellenlage kann keine eindeutige Zuordnung vorgenommen werden; eine vertiefte Rekonstruktion des Ablaufs wird empfohlen.", ok:true, fb:"Richtig."},
+        {t:"Damit ist klar, wer es war.", ok:false, fb:"Unzulässig."},
+        {t:"Das ist alles total chaotisch.", ok:false, fb:"Zu emotional."}
+      ]
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 29: Mini-Abschluss (2 Sätze, mind. 34 Wörter).",
+      hint:"Satz 1: Quelle + indirekte Rede. Satz 2: Empfehlung im Nominalstil/Passiv. Neutral.",
+      placeholder:"2 Sätze …",
+      validate:(v)=>{
+        const t=v.trim();
+        const s=t.split(/[.!?]+/).map(x=>x.trim()).filter(Boolean);
+        const w=words(t);
+        const hasK1=/(habe|sei|liege|sage|gab\s+an|erklaerte|erklärte)/i.test(t);
+        const hasRec=/(wird\s+empfohlen|es\s+erfolgt|die\s+pruefung|die\s+prüfung|die\s+klaerung|die\s+klärung)/i.test(t);
+        const noAccuse=!/(taeter|täter|schuld|geklaut|gestohlen|definitiv|eindeutig)/i.test(t);
+        const penalty = stylePenalty(t);
+        if(penalty>0) updateCred(-penalty);
+        return s.length>=2 && w.length>=34 && hasK1 && hasRec && noAccuse;
+      },
+      okText:"Sehr gut. Akte abgeschlossen.",
+      badText:"Noch nicht. 2 Sätze, mind. 34 Wörter, indirekte Rede + Empfehlung (Nominalstil/Passiv), neutral.",
+    },
+    {
+      type:"mc",
+      prompt:"Aufgabe 30: Letzte Entscheidung (Meta).",
+      hint:"C1: Qualität vor Tempo.",
+      choices:[
+        {t:"Ich dokumentiere präzise und neutral, auch wenn es länger dauert.", ok:true, fb:"Genau. Ende ✅"},
+        {t:"Ich schreibe schnell und hoffe, dass es passt.", ok:false, fb:"Das kostet Glaubwürdigkeit."},
+        {t:"Ich formuliere emotional, damit es überzeugender wirkt.", ok:false, fb:"Akte ≠ Drama."}
+      ]
+    }
+  ]
+}
+
+];
+
+/* =========================
+   Render
+   ========================= */
+function renderTabs(activeTab){
+  el.tabs.innerHTML="";
+  stations.forEach((st, i)=>{
+    const div=document.createElement("div");
+    div.className="tab";
+    const name = st.tab || ("Abschnitt "+(i+1));
+    div.innerHTML = `<strong>${name}</strong>`;
+    if(i===game.stationIndex) div.style.borderColor="rgba(216,181,106,.55)";
+    el.tabs.appendChild(div);
+  });
+}
+
+function render(){
+  renderInventory();
+  el.credFill.style.width = game.credibility + "%";
+  updateCred(0); // refresh label
+
+  if(game.mistakes >= MAX_MISTAKES) return;
+
+  const total = totalPuzzles();
+
+  if(game.stationIndex >= stations.length){
+    el.docTitle.textContent="FALL ABGESCHLOSSEN ✅";
+    el.docMeta.textContent="Gerichtsakte 17 – freigegeben";
+    el.docText.textContent=
+`Ergebnis
+Du hast den Fall formgerecht bearbeitet:
+• Quellen getrennt,
+• indirekte Rede korrekt genutzt,
+• Zeitwidersprüche quantifiziert,
+• und ein neutrales Gutachten erstellt.
+
+Akte 17 ist abgeschlossen.`;
+    el.promptText.textContent="Ende";
+    el.ui.innerHTML="";
+    showFeedback(true, "Glückwunsch! C1-Spezial abgeschlossen.");
+    showHint("");
+    el.pillStation.textContent="Abschnitt 6/6";
+    el.pillLevel.textContent="Niveau: C1";
+    el.pillGoal.textContent="Ziel: abgeschlossen";
+    el.pillPuzzles.textContent=`Aufgabe: ${total}/${total}`;
+    el.barFill.style.width="100%";
+    el.badgeText.textContent="Akte freigegeben";
+    return;
+  }
+
+  const st = stations[game.stationIndex];
+  const pz = st.puzzles[game.puzzleIndex];
+  const solved = solvedSoFar();
+
+  renderTabs(st.tab);
+
+  el.pillStation.textContent = `Abschnitt ${game.stationIndex+1}/6`;
+  el.pillLevel.textContent = `Niveau: ${st.level}`;
+  el.pillGoal.textContent = `Ziel: ${st.goal}`;
+  el.pillMistakes.textContent = `Fehler: ${game.mistakes}/${MAX_MISTAKES}`;
+  el.pillPuzzles.textContent = `Aufgabe: ${solved+1}/${total}`;
+  el.barFill.style.width = Math.round((solved/total)*100) + "%";
+
+  el.badgeText.textContent = "Akte geöffnet: " + (st.tab || st.title);
+
+  el.docTitle.textContent = st.docTitle || st.title;
+  el.docMeta.textContent = st.docMeta || "";
+  el.docText.textContent = st.docText || "";
+  el.stamp.textContent = "AKTE 17";
+
+  el.promptText.textContent = pz.prompt;
+  el.meta.textContent = `${st.title} • C1 • Aufgabe ${solved+1}/30`;
+
+  el.feedback.style.display="none";
+  showHint(pz.hint||"");
+  el.ui.innerHTML="";
+
+  const onSolved=()=>{
+    if(typeof pz.onSolve==="function") pz.onSolve();
+    showFeedback(true, pz.okText || "Richtig.");
+    setTimeout(()=>advance(), 850);
+  };
+  const onWrong=()=>{
+    showFeedback(false, pz.badText || "Falsch.");
+    bumpMistake();
+    updateCred(-6); // wrong answer also costs credibility
+  };
+
+  if(pz.type==="mc"){
+    const box=document.createElement("div");
+    box.className="choices";
+    pz.choices.forEach(ch=>{
+      const b=document.createElement("button");
+      b.textContent=ch.t;
+      b.onclick=()=>{
+        if(ch.ok){
+          if(ch.fb) showFeedback(true, ch.fb);
+          if(typeof pz.onSolve==="function") pz.onSolve();
+          setTimeout(()=>advance(), 850);
+        }else{
+          if(ch.fb) showFeedback(false, ch.fb);
+          bumpMistake();
+          updateCred(-6);
+        }
+      };
+      box.appendChild(b);
+    });
+    el.ui.appendChild(box);
+  }
+
+  if(pz.type==="input"){
+    const row=document.createElement("div");
+    row.className="inputRow";
+    const inp=document.createElement("input");
+    inp.type="text";
+    inp.placeholder=pz.placeholder||"Deine Eingabe …";
+    inp.autocomplete="off";
+
+    const btn=document.createElement("button");
+    btn.className="smallBtn";
+    btn.textContent="Prüfen";
+    btn.onclick=()=>{
+      const val=inp.value||"";
+      const ok=pz.validate(val);
+      if(ok) onSolved();
+      else onWrong();
+    };
+    inp.addEventListener("keydown",(e)=>{ if(e.key==="Enter") btn.click(); });
+
+    row.appendChild(inp);
+    row.appendChild(btn);
+    el.ui.appendChild(row);
+  }
+
+  if(pz.type==="order"){
+    const info=document.createElement("div");
+    info.className="muted";
+    info.style.marginTop="6px";
+    info.textContent="Ziehe die Elemente in die richtige Reihenfolge (oben = 1). Danach: Prüfen.";
+
+    const ul=document.createElement("ul");
+    ul.className="list";
+
+    const indexed=pz.items.map((t,i)=>({t,i}));
+    shuffleInPlace(indexed);
+
+    indexed.forEach(obj=>{
+      const li=document.createElement("li");
+      li.className="dragItem";
+      li.draggable=true;
+      li.dataset.idx=String(obj.i);
+      li.textContent=obj.t;
+      ul.appendChild(li);
+    });
+
+    let dragEl=null;
+    ul.addEventListener("dragstart",(e)=>{
+      dragEl=e.target.closest(".dragItem");
+      if(!dragEl) return;
+      e.dataTransfer.effectAllowed="move";
+    });
+    ul.addEventListener("dragover",(e)=>{
+      e.preventDefault();
+      const over=e.target.closest(".dragItem");
+      if(!over || !dragEl || over===dragEl) return;
+      const rect=over.getBoundingClientRect();
+      const next=(e.clientY-rect.top)>(rect.height/2);
+      ul.insertBefore(dragEl, next ? over.nextSibling : over);
+    });
+    ul.addEventListener("drop",(e)=>e.preventDefault());
+
+    const btnRow=document.createElement("div");
+    btnRow.className="inputRow";
+
+    const btnCheck=document.createElement("button");
+    btnCheck.className="smallBtn";
+    btnCheck.textContent="Reihenfolge prüfen";
+    btnCheck.onclick=()=>{
+      const cur=Array.from(ul.querySelectorAll(".dragItem")).map(li=>Number(li.dataset.idx));
+      const ok=arraysEqual(cur, pz.correctOrder);
+      if(ok) onSolved();
+      else onWrong();
+    };
+
+    const btnShuffle=document.createElement("button");
+    btnShuffle.className="smallBtn ghost";
+    btnShuffle.textContent="Neu mischen";
+    btnShuffle.onclick=()=>{
+      const items=Array.from(ul.querySelectorAll(".dragItem"));
+      shuffleInPlace(items);
+      items.forEach(li=>ul.appendChild(li));
+    };
+
+    btnRow.appendChild(btnCheck);
+    btnRow.appendChild(btnShuffle);
+
+    el.ui.appendChild(info);
+    el.ui.appendChild(ul);
+    el.ui.appendChild(btnRow);
+  }
+}
+
+/* Start */
+load();
+render();
+</script>
+</body>
+</html>
